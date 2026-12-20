@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K PLY 点云/网格文件头解析器，校验 ply 魔数与 end_header 闭合、点/面元素计数与二进制字节步长。",
+  "domain": "头完整度、顶点数(0..100)、属性宽度与面数共 24 组 PLY 验证。",
+  "mutant": [
+    "    if req.vertex_count <= 0 || req.vertex_count > 1000000 {",
+    "    if req.vertex_count < 0 || req.vertex_count > 1000000 {"
+  ]
+}
