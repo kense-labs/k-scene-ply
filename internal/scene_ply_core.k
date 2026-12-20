@@ -1,4 +1,4 @@
-namespace core;
+namespace scene_ply_core;
 
 import std;
 

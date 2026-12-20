@@ -1,7 +1,7 @@
 namespace scene_ply;
 
 import std;
-import .internal.core;
+import .internal.scene_ply_core;
 
 struct PlySpec {
     vertex_count:     i64 = 10,
@@ -26,7 +26,7 @@ fn ply_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn read_points(hdr: const u8[:], req: PlySpec&) -> PlyCloud {
-    if !core::has_ply_framing(hdr) {
+    if !scene_ply_core::has_ply_framing(hdr) {
         return PlyCloud { ok: false, rc: 1, .. };
     }
     if req.vertex_count <= 0 || req.vertex_count > 1000000 {
