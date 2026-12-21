@@ -17,7 +17,7 @@ struct PlyCloud {
     vertex_bytes: i64  = 0,
 }
 
-fn ply_diagnostic(rc: i64) -> const u8[:] {
+inline fn ply_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ply_header"; }
     if rc == 2 { return "invalid_vertex_count"; }
@@ -25,7 +25,7 @@ fn ply_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn read_points(hdr: const u8[:], req: PlySpec&) -> PlyCloud {
+inline fn read_points(hdr: const u8[:], req: PlySpec&) -> PlyCloud {
     if !scene_ply_core::has_ply_framing(hdr) {
         return PlyCloud { ok: false, rc: 1, .. };
     }
